@@ -86,12 +86,7 @@
 <div class="mb-3 row">
   <label for="inputDate" class="col-sm-3 col-form-label">{% trans 'Date' %} <span class="symbol-required"></span></label>
   <div class="col-sm-9">
-    <div id="date" class="input-group date datetimepicker" data-target-input="nearest">
-      <input type="text" id="inputDate" name="date" value="{{ object.date|date:'Y-m-d' }}" class="form-control datetimepicker-input" data-target="#date" />
-      <div class="input-group-text" data-target="#date" data-toggle="datetimepicker">
-        <i class="fas fa-calendar fa-fw"></i>
-      </div>
-    </div>
+    <input type="date" id="inputDate" name="date" value="{{ object.date|date:'Y-m-d' }}" class="form-control" />
   </div>
 </div>
 
@@ -187,13 +182,10 @@
 <form id="form-tag">{% csrf_token %} <input type="hidden" name="name"></form>
 
 {% block js %}
-{% include 'money/js_moment.html' %}
-{% include 'money/js_datetimepicker.html' %}
 {% include 'money/js_select2.html' %}
 {% include 'money/calculator.html' with input='input[name="amount"]' %}
 <script>
 $(function() {
-  $('.datetimepicker').datetimepicker({format: 'YYYY-MM-DD'});
   $('.select2').select2({
     theme: 'bootstrap-5',
     tags: true,

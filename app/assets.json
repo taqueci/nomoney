@@ -176,34 +176,5 @@
         "to": "money/static/vendor/select2/js/select2.min.js"
       }
     ]
-  },
-  {
-    "path": "vendor/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css",
-    "cdn": {
-      "rel": "stylesheet",
-      "href": "https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4@5.39.2/build/css/tempusdominus-bootstrap-4.min.css",
-      "integrity": "sha256-VL9T9QfjO/EGCzuu5CtTWWzIksAkGDTs+fO51ALqMjg=",
-      "crossorigin": "anonymous"
-    },
-    "files": [
-      {
-        "from": "node_modules/tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css",
-        "to": "money/static/vendor/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css"
-      }
-    ]
-  },
-  {
-    "path": "vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js",
-    "cdn": {
-      "src": "https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4@5.39.2/build/js/tempusdominus-bootstrap-4.min.js",
-      "integrity": "sha256-uE3vOLooa0gPBylbimXggux1GAC8XT80pB/QIvNXoxo=",
-      "crossorigin": "anonymous"
-    },
-    "files": [
-      {
-        "from": "node_modules/tempusdominus-bootstrap-4/build/js/tempusdominus-bootstrap-4.min.js",
-        "to": "system/static/vendor/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"
-      }
-    ]
   }
 ]

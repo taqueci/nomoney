@@ -193,22 +193,12 @@
 
 <div class="mb-3">
   <label for="inputStart" class="form-label">{% trans 'Start date' %}</label>
-  <div id="filter-start" class="input-group date datetimepicker" data-target-input="nearest">
-    <input type="text" id="inputStart" name="start" value="{% url_param_value 'start' %}" class="form-control datetimepicker-input" data-target="#filter-start" />
-    <div class="input-group-text" data-target="#filter-start" data-toggle="datetimepicker">
-      <i class="fas fa-calendar fa-fw"></i>
-    </div>
-  </div>
+  <input type="date" id="inputStart" name="start" value="{% url_param_value 'start' %}" class="form-control">
 </div>
 
 <div class="mb-3">
   <label for="inputEnd" class="form-label">{% trans 'End date' %}</label>
-  <div id="filter-end" class="input-group date datetimepicker" data-target-input="nearest">
-    <input type="text" id="inputEnd" name="end" value="{% url_param_value 'end' %}" class="form-control datetimepicker-input" data-target="#filter-end" />
-    <div class="input-group-text" data-target="#filter-end" data-toggle="datetimepicker">
-      <i class="fas fa-calendar fa-fw"></i>
-    </div>
-  </div>
+  <input type="date" id="inputEnd" name="end" value="{% url_param_value 'end' %}" class="form-control">
 </div>
 
 <div class="mb-3">
@@ -296,22 +286,19 @@
 {% endblock %}
 
 {% block js %}
-{% include 'money/js_moment.html' %}
-{% include 'money/js_datetimepicker.html' %}
 {% include 'money/js_select2.html' %}
 <script>
 $(function() {
   $('[data-bs-toggle="tooltip"]').tooltip();
   $('[data-bs-toggle="popover"]').popover();
 
-  $('.datetimepicker').datetimepicker({format: 'YYYY-MM-DD'});
   $('.select2').select2({theme: 'bootstrap-5'});
 
   // Prevents the submit before the item is selected/unselected
   $('.select2').on('change', function(e) { e.stopPropagation() });
 
   $('#filter').on(
-    'change hide.datetimepicker select2:select select2:unselect',
+    'change select2:select select2:unselect',
     function() { $('#filter').submit() }
   );
 });
